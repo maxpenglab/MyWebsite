@@ -95,7 +95,7 @@ npm run preview  # 预览构建产物
 - `src/components/Squiggle.astro` —— 手绘下划线 SVG 组件
 - `src/layouts/Base.astro` —— 全站框架（导航/字体/页脚/滚动进度条/自定义光标/磁性按钮/ClientRouter）
 - `src/styles/global.css` —— 设计系统 + 全部样式
-- `public/image` —— 封面/海报图；`public/resume.pdf` —— 简历；视频改放 Cloudflare R2（见下）
+- `public/image` —— 封面/海报图；视频改放 Cloudflare R2（见下）
 
 ## 加 / 改一个作品
 
