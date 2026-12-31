@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
+  const projects = await getCollection('projects', ({ data }) => !data.hidden);
   return projects.map((p) => ({ params: { id: p.id }, props: { entry: p } }));
 }
 
@@ -16,7 +16,7 @@ const media = d.video || d.cover || d.poster;
 const dirStyle = `--c:var(--dir-${d.direction}); --c-soft:var(--dir-${d.direction}-soft)`;
 const hasSections = h2s.length > 1;
 ---
-<Base title={`${d.title} · 彭洋 Max Peng`}>
+<Base description={d.summary} title={`${d.title} · 彭洋 Max Peng`}>
 
   {hasSections && (
     <>
@@ -45,14 +45,15 @@ const hasSections = h2s.length > 1;
         ? <span>个人独立项目</span>
         : (d.role
             ? <span>我负责：<b>{d.role}</b></span>
-            : <span><i>（待补：你在该项目中的个人职责）</i></span>)}
+            : null)}
     </p>
 
     {media && (
       <div class="case-media">
         {d.video
-          ? <video src={d.video} poster={d.poster} controls muted loop playsinline transition:name={`media-${entry.id}`}></video>
+          ? <video src={d.video} poster={d.poster} controls muted preload="none" onerror="this.controls=false;this.nextElementSibling.hidden=false" playsinline transition:name={`media-${entry.id}`}></video>
           : <img src={d.cover || d.poster} alt={d.title} transition:name={`media-${entry.id}`} />}
+        {d.video && <span hidden class="video-fallback">视频暂不可用</span>}
       </div>
     )}
 

@@ -5,3 +5,4 @@ dist/
 .claude/settings.local.json
 npm-debug.log*
 pnpm-debug.log*
+.local-preview/

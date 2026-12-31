@@ -17,12 +17,12 @@ const isPersonal = project === '个人作品';
 const delay = `${(index % 6) * 70}ms`;
 const dirStyle = `--c:var(--dir-${direction}); --c-soft:var(--dir-${direction}-soft); animation-delay:${delay}`;
 ---
-<a class="card reveal" style={dirStyle} href={`/work/${id}`} data-dir={direction}>
+<a data-astro-reload class="card reveal" style={dirStyle} href={`/work/${id}`} data-dir={direction}>
   <div class="card-media">
     {img ? (
-      <img src={img} alt={title} loading={eager ? 'eager' : 'lazy'} transition:name={`media-${id}`} />
+      <img src={img} alt="" loading={eager ? 'eager' : 'lazy'} transition:name={`media-${id}`} />
     ) : video ? (
-      <img src={poster} alt={title} loading={eager ? 'eager' : 'lazy'} transition:name={`media-${id}`} />
+      <img src={poster} alt="" loading={eager ? 'eager' : 'lazy'} transition:name={`media-${id}`} />
     ) : (
       <span class="ph">{`media: ${id}`}</span>
     )}

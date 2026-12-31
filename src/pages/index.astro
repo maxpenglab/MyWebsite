@@ -4,9 +4,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Squiggle from '../components/Squiggle.astro';
 import { getCollection } from 'astro:content';
 
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('projects', ({ data }) => !data.hidden)).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured);
-const directions = ['全部', '渲染', '特效', '优化', '动画', '美术流程'];
+const more = all.filter((p) => !p.data.featured);
 
 // —— Hero 线框高度场（构建期生成，静态 SVG）——
 const COLS = 17, ROWS = 12, W = 560, H = 440;
@@ -48,7 +48,7 @@ function buildMotif(MC: number, MR: number, MH: number, flip: boolean) {
   return { dots, lines };
 }
 const MH = 150;
-const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用同一份数据，镜像交给 CSS
+const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用同一份数据，镜像交给 CSS
 ---
 <Base title="彭洋 Max Peng · 技术美术">
   <!-- Hero -->
@@ -56,16 +56,15 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
     <div class="hero-watermark" aria-hidden="true">MAXPENG</div>
     <div class="hero-grid">
       <div class="hero-text">
-        <div class="hero-hi rise" style="animation-delay:.05s">欢迎来到我的作品集</div>
-        <h1 class="rise" style="animation-delay:.12s"><span class="grad">Max Peng</span></h1>
-        <div class="hero-role rise" style="animation-delay:.2s">Technical Artist</div>
+        <div class="hero-hi rise" style="animation-delay:.05s">Max Peng</div>
+        <h1 class="rise" style="animation-delay:.12s"><span class="grad">彭洋</span></h1>
+        <div class="hero-role rise" style="animation-delay:.2s">技术美术 · Technical Artist</div>
         <p class="hero-intro rise" style="animation-delay:.28s">
-          我是一名技术美术，目前在<b>网易</b>参与《明日之后》《七日世界》等在产项目。
-          擅长渲染与性能优化，做<b>能上线的工程级效果</b>而非演示级 demo——参与多项渲染技术研发并成功申请一项专利，
-          同时在把 AI 推进到可用的美术生产管线。
+          专注游戏实时渲染与材质开发，参与<b>《明日之后》《七日世界》</b>的场景渲染、外观定制与跨平台性能优化。关注美术资源的制作流程，以及效果在不同设备上的稳定表现。
         </p>
         <div class="hero-actions rise" style="animation-delay:.36s">
           <a href="#work" class="btn btn-primary">查看作品</a>
+          <a class="btn" href="mailto:1243532082@qq.com">联系我</a>
         </div>
       </div>
       <div class="hero-visual rise" style="animation-delay:.3s" aria-hidden="true">
@@ -77,24 +76,17 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
     </div>
   </section>
 
-  <!-- 精选：横向滚动 -->
-  <section class="wrap section">
+  <section class="wrap section" id="work">
     <div class="section-head reveal">
-      <h2>精选</h2>
+      <h2>精选作品</h2>
       <Squiggle variant={0} />
     </div>
-    <div class="rail-meta reveal" aria-hidden="true">
-      <span class="rail-swipe"><span>向右滑动</span><span class="rail-arrow">→</span></span>
-      <span class="rail-scroll"><span>SCROLL</span><span class="hero-scroll-line"></span></span>
-    </div>
-    <div class="featrail-wrap">
-      <div class="featrail" id="featrail">
-        {featured.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} eager />)}
-      </div>
+    <div class="grid grid-all">
+      {featured.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} eager={i < 2} />)}
     </div>
   </section>
 
-  <!-- 母题分隔：精选 ↔ 全部 -->
+  <!-- 母题分隔：精选 ↔ 补充 -->
   <div class="wrap motif reveal" aria-hidden="true">
     <svg viewBox={`0 0 ${MW} ${MH}`} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       {M1.lines.map((pts) => <polyline class="m-line" points={pts} />)}
@@ -102,23 +94,17 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
     </svg>
   </div>
 
-  <!-- 全部 + 方向筛选 -->
-  <section class="wrap section" id="work">
+  <section class="wrap section">
     <div class="section-head reveal">
-      <h2>全部</h2>
+      <h2>补充作品</h2>
       <Squiggle variant={2} />
     </div>
-    <div class="filters reveal">
-      {directions.map((d, i) => (
-        <button class={`filter${i === 0 ? ' active' : ''}`} data-filter={d}>{d}</button>
-      ))}
-    </div>
-    <div class="grid grid-all" id="work-grid">
-      {all.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} />)}
+    <div class="grid grid-all">
+      {more.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} />)}
     </div>
   </section>
 
-  <!-- 母题分隔：全部 ↔ 联系我（用上方同一份线框，CSS 左右镜像 + 平移贴右）-->
+  <!-- 母题分隔：补充 ↔ 联系我（用上方同一份线框，CSS 左右镜像 + 平移贴右）-->
   <div class="wrap motif motif-rev reveal" aria-hidden="true">
     <svg viewBox={`0 0 ${MW} ${MH}`} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       {M1.lines.map((pts) => <polyline class="m-line" points={pts} />)}
@@ -133,7 +119,7 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
       <Squiggle variant={1} />
     </div>
     <p>想聊聊渲染、性能，或任何有意思的合作？欢迎随时来邮件。</p>
-    <a href="mailto:max_peng@foxmail.com" class="btn btn-primary">max_peng@foxmail.com</a>
+    <a href="mailto:1243532082@qq.com" class="btn btn-primary">1243532082@qq.com</a>
   </section>
 
   <script is:inline>
@@ -177,18 +163,6 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
         card.addEventListener('mouseleave', () => { media.style.transition = ''; media.style.transform = ''; }, sig);
       });
 
-      // 拖拽精选时重置卡片状态
-      const railEl = document.getElementById('featrail');
-      if (railEl) {
-        railEl.addEventListener('pointerdown', () => {
-          railEl.querySelectorAll('.card').forEach((c) => {
-            c.classList.remove('is-tilting'); c.style.transform = '';
-            const m = c.querySelector('.card-media img, .card-media video');
-            if (m) { m.style.transition = ''; m.style.transform = ''; }
-          });
-        }, sig);
-      }
-
       // ── Hero + Motif 视差（lerp）──
       const heroSec    = document.querySelector('.hero');
       const heroVisual = document.querySelector('.hero-visual');
@@ -218,67 +192,20 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
       }, sig);
       document.addEventListener('mouseleave', () => { htx = 0; hty = 0; mtx = 0; }, sig);
 
-      // ── 方向筛选动画 ──
-      const buttons = document.querySelectorAll('.filter');
-      const cards   = document.querySelectorAll('#work-grid .card');
-      const pending = new WeakMap();
-      buttons.forEach((btn) => btn.addEventListener('click', () => {
-        const f = btn.getAttribute('data-filter');
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        cards.forEach((c) => {
-          const show = f === '全部' || c.getAttribute('data-dir') === f;
-          const t = pending.get(c); if (t) { clearTimeout(t); pending.delete(c); }
-          if (show) {
-            c.classList.remove('is-hidden', 'card-exit'); c.classList.add('card-enter');
-            pending.set(c, setTimeout(() => c.classList.remove('card-enter'), 400));
-          } else if (!c.classList.contains('is-hidden')) {
-            c.classList.add('card-exit');
-            pending.set(c, setTimeout(() => { c.classList.add('is-hidden'); c.classList.remove('card-exit'); }, 200));
-          }
-        });
-      }, sig));
-
       // ── 视频 hover 预览 ── play() 成功（已真正开始播放）后再淡入，避免黑帧闪烁
       document.querySelectorAll('.card-media video').forEach((v) => {
         const card = v.closest('.card');
         card.addEventListener('mouseenter', () => {
-          v.play().then(() => card.classList.add('is-playing')).catch(() => {});
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          v.play().then(() => {
+            if (!v.paused) card.classList.add('is-playing');
+          }).catch(() => {});
         }, sig);
         card.addEventListener('mouseleave', () => {
           card.classList.remove('is-playing'); v.pause(); v.currentTime = 0;
         }, sig);
       });
 
-
-      // ── 精选横向拖拽 ──
-      const rail = document.getElementById('featrail');
-      if (rail) {
-        let down = false, startX = 0, startLeft = 0, dragged = false;
-        const onMove = (e) => {
-          if (!down) return;
-          const dx = e.clientX - startX;
-          if (Math.abs(dx) > 6) { dragged = true; rail.classList.add('dragging'); }
-          if (dragged) { rail.scrollLeft = startLeft - dx; e.preventDefault(); }
-        };
-        const onUp = () => {
-          if (!down) return; down = false; rail.classList.remove('dragging');
-          window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp);
-          if (dragged) {
-            const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
-            rail.addEventListener('click', swallow, { capture: true, once: true });
-            setTimeout(() => rail.removeEventListener('click', swallow, true), 60);
-          }
-        };
-        rail.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 || e.pointerType !== 'mouse') return;
-          down = true; dragged = false; startX = e.clientX; startLeft = rail.scrollLeft;
-          window.addEventListener('pointermove', onMove, { passive: false });
-          window.addEventListener('pointerup', onUp);
-        }, sig);
-        rail.addEventListener('dragstart', (e) => e.preventDefault(), sig);
-        // 注意：不劫持竖向滚轮。竖向滚轮始终滚页面；横向滚 rail 走触控板横扫（原生）或拖拽。
-      }
 
       // ── 内容淡入 & 手绘线 ──
       const io = new IntersectionObserver((entries) => {
@@ -335,7 +262,7 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 全部；下方复用�
       document.addEventListener('astro:page-load', initIndex);
     }
     // 首屏直接跑一次：首次加载时 astro:page-load 可能在本脚本注册监听器之前就已触发而被错过，
-    // 导致整套交互（hover 播放视频、卡片倾斜、筛选、淡入/手绘线）首屏全不生效，必须导航返回才“复活”。
+    // 导致整套交互（hover 播放视频、卡片倾斜、淡入/手绘线）首屏全不生效，必须导航返回才“复活”。
     // 脚本位于 body 末尾，此时所有元素已解析；幂等保护确保不会与 page-load 重复初始化。
     initIndex();
   })();

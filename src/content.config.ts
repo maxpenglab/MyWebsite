@@ -6,6 +6,7 @@ import { glob } from 'astro/loaders';
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
+    hidden: z.boolean().default(false),
     title: z.string(),                  // 效果名，如「假室内渲染」
     project: z.string(),                // 所属：明日之后 / 天下 / 七日世界 / 个人作品
     direction: z.enum(['渲染', '特效', '优化', '动画', '美术流程']), // 方向，决定筛选

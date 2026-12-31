@@ -1,4 +1,5 @@
 ---
+hidden: true
 title: 场景性能优化
 project: 天下
 direction: 优化

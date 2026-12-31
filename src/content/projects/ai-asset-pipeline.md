@@ -1,4 +1,5 @@
 ---
+hidden: true
 title: AI 美术资产制作流程
 project: 天下
 direction: 美术流程
