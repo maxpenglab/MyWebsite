@@ -17,5 +17,6 @@ for (const path of await readdir('dist', { recursive: true })) {
   await writeFile(join(out, path), local);
 }
 for (const file of videos) {
-  await copyFile(join('../Document/Video/compressed', file), join(out, 'video', file));
+  const folder = file.endsWith('_v2.mp4') ? 'web_v2' : 'compressed';
+  await copyFile(join('../Document/Video', folder, file), join(out, 'video', file));
 }

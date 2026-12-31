@@ -5,7 +5,7 @@
 ## 跑起来（需 Node 18+）
 ```bash
 npm install
-npm run preview:local  # 构建后从 ../Document/Video/compressed 复制视频至 .local-preview，仅供本地预览
+npm run preview:local  # 构建后从 ../Document/Video 下的 compressed 和 web_v2（_v2.mp4） 复制视频至 .local-preview，仅供本地预览
 npm run dev      # 本地预览 http://localhost:4321
 npm run build    # 生成静态站到 dist/
 ```

@@ -6,7 +6,7 @@ summary: 玩家可以移动、旋转和缩放贴纸。编辑完成后，图案�
 featured: true
 order: 1
 role: 枪械与载具的贴纸渲染
-video: https://video.maxpeng.dev/Sticker.mp4
+video: https://video.maxpeng.dev/Sticker_v2.mp4
 cover: /image/V1_Sticker.webp
 poster: /image/V1_Sticker.webp
 ---

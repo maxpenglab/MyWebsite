@@ -193,16 +193,29 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用�
       document.addEventListener('mouseleave', () => { htx = 0; hty = 0; mtx = 0; }, sig);
 
       // ── 视频 hover 预览 ── play() 成功（已真正开始播放）后再淡入，避免黑帧闪烁
+      // 仅在支持悬停的设备上为可见卡片准备索引，避免移动端滑动触发下载。
+      const connection = navigator.connection;
+      const canPreview = () => matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches
+        && !connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType);
+      const videoObserver = new IntersectionObserver((entries, observer) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting || !canPreview()) continue;
+          target.preload = 'metadata';
+          observer.unobserve(target);
+        }
+      });
+      ctrl.signal.addEventListener('abort', () => videoObserver.disconnect(), { once: true });
       document.querySelectorAll('.card-media video').forEach((v) => {
+        videoObserver.observe(v);
         const card = v.closest('.card');
         card.addEventListener('mouseenter', () => {
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (!canPreview()) return;
           v.play().then(() => {
             if (!v.paused) card.classList.add('is-playing');
           }).catch(() => {});
         }, sig);
         card.addEventListener('mouseleave', () => {
-          card.classList.remove('is-playing'); v.pause(); v.currentTime = 0;
+          card.classList.remove('is-playing'); v.pause(); if (v.currentTime > 0) v.currentTime = 0;
         }, sig);
       });
 
