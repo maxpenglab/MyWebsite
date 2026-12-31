@@ -53,7 +53,7 @@ const hasSections = h2s.length > 1;
     {media && (
       <div class="case-media">
         {d.video
-          ? <video src={d.video} poster={d.poster} controls muted preload="none" onerror="this.controls=false;this.nextElementSibling.hidden=false" playsinline transition:name={`media-${entry.id}`}></video>
+          ? <video src={d.video} poster={d.poster} controls muted preload="none" playsinline transition:name={`media-${entry.id}`}></video>
           : <img src={d.cover || d.poster} alt={d.title} transition:name={`media-${entry.id}`} />}
         {d.video && <span hidden class="video-fallback">视频暂不可用</span>}
       </div>
@@ -174,16 +174,31 @@ const hasSections = h2s.length > 1;
     if (window.__caseInited === caseEl) return;
     window.__caseInited = caseEl;
 
-    // 桌面提前缓冲当前作品，触屏只取元数据，省流量模式等用户点击。
-    const player = caseEl.querySelector('.case-media video');
-    const network = navigator.connection;
-    if (player && !network?.saveData && !['slow-2g', '2g'].includes(network?.effectiveType)) {
-      player.preload = matchMedia('(hover: hover) and (pointer: fine)').matches
-        && network?.effectiveType !== '3g' ? 'auto' : 'metadata';
-    }
-
     const ctrl = new AbortController();
     document.addEventListener('astro:before-swap', () => ctrl.abort(), { once: true });
+
+    // 详情页只缓冲当前作品。换页插入的 video 在新文档中重新选择媒体源。
+    const player = caseEl.querySelector('.case-media video');
+    if (player) {
+      const network = navigator.connection;
+      const saveData = network?.saveData || ['slow-2g', '2g'].includes(network?.effectiveType);
+      const desktop = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const fallback = caseEl.querySelector('.video-fallback');
+      player.addEventListener('error', () => {
+        if (!player.error) return;
+        player.controls = false;
+        fallback.hidden = false;
+      }, { signal: ctrl.signal });
+      if (player.paused && !player.readyState) {
+        player.preload = saveData ? 'none' : desktop && network?.effectiveType !== '3g' ? 'auto' : 'metadata';
+        player.load();
+      }
+      ctrl.signal.addEventListener('abort', () => {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }, { once: true });
+    }
 
     // ── TOC 高亮 ──
     const links = [...document.querySelectorAll('.toc-link')];

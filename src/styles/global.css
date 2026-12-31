@@ -1,3 +1,16 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* =====================================================================
    设计系统 — 改这里就能调全站气质
    方向：深色 · 暖中性灰打底 · 低饱和青铜/墨绿强调 · 圆润字体 · 弱边框分层
@@ -40,7 +53,7 @@
 
   /* 字体：圆润现代无衬线，避免生硬；标题用稍有个性的几何体 */
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-disp: "Clash Grotesk", "Plus Jakarta Sans", "PingFang SC", sans-serif;
+  --font-disp: "Plus Jakarta Sans", "PingFang SC", sans-serif;
   --font-mono: "Space Mono", "SFMono-Regular", Menlo, monospace;
 }
 

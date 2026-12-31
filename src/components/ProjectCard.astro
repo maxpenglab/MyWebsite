@@ -28,10 +28,10 @@ const dirStyle = `--c:var(--dir-${direction}); --c-soft:var(--dir-${direction}-s
       <span class="ph">{`media: ${id}`}</span>
     )}
     {/* 视频作为叠加层，hover 时淡入播放；首屏静态帧始终是上面那张 <img>（高优先级、秒出） */}
-    {video && <video src={video} muted loop playsinline preload="none" class="card-video" aria-hidden="true"></video>}
+    {video && <video data-src={video} muted loop playsinline preload="none" class="card-video" aria-hidden="true"></video>}
   </div>
   <div class="card-body">
-    <h3><a class="card-link" data-astro-reload href={`/work/${id}`}>{title}</a></h3>
+    <h3><a class="card-link" href={`/work/${id}/`}>{title}</a></h3>
     <p class="card-summary">{summary}</p>
     <div class="metas">
       {isPersonal
