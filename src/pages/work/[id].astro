@@ -48,6 +48,8 @@ const hasSections = h2s.length > 1;
             : null)}
     </p>
 
+    {d.blog && <a class="blog-link" href={d.blog} target="_blank" rel="noopener noreferrer">知乎技术博客 ↗</a>}
+
     {media && (
       <div class="case-media">
         {d.video

@@ -15,6 +15,7 @@ const projects = defineCollection({
     order: z.number().default(99),      // 排序，越小越靠前
     role: z.string().optional(),        // 团队项目里你负责什么（个人作品可不填）
     tags: z.array(z.string()).default([]),
+    blog: z.string().url().optional(),
     video: z.string().optional(),       // 视频路径，如 /video/xxx.mp4
     cover: z.string().optional(),       // 封面图，如 /image/xxx.png
     poster: z.string().optional(),      // 视频封面帧，加速首屏

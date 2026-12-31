@@ -474,3 +474,14 @@ body { overflow-x: clip; }   /* 裁掉水印溢出，避免横向滚动 */
 }
 
 .video-fallback { position: absolute; bottom: 12px; left: 12px; padding: 4px 10px; border-radius: 8px; background: #181713dc; color: white; font-size: 13px; }
+
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: var(--radius); }
+.blog-link {
+  position: relative; z-index: 2; display: inline-flex; align-items: center;
+  padding: 8px 15px; border-radius: 999px; background: var(--accent);
+  color: var(--bg); font-size: 14px; font-weight: 600;
+}
+.blog-link:hover, .blog-link:focus-visible { text-decoration: underline; }
+.metas .blog-link { margin-left: auto; }
+.case > .blog-link { margin: -10px 0 24px; }
