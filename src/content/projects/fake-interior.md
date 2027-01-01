@@ -6,7 +6,7 @@ summary: 玩家经过街边建筑时，窗框与室内陈设产生视差，呈�
 featured: true
 order: 2
 role: 建筑窗内空间的渲染与材质开发
-video: https://video.maxpeng.dev/Interior.mp4
+video: https://video.milespeng.com/Interior.mp4
 cover: /image/V1_Interior.webp
 poster: /image/V1_Interior.webp
 ---

@@ -6,7 +6,7 @@ summary: 通过独立后处理表现雨滴沿屏幕滑落、拖出水痕的过�
 featured: true
 order: 4
 role: 屏幕雨滴后处理开发与性能优化
-video: https://video.maxpeng.dev/Raindrop_v2.mp4
+video: https://video.milespeng.com/Raindrop_v2.mp4
 cover: /image/V1_Raindrop.webp
 poster: /image/V1_Raindrop.webp
 ---

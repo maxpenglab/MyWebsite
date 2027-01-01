@@ -1,4 +1,4 @@
-# 彭洋 Max Peng · 技术美术作品集
+# 彭洋 Miles Peng · 技术美术作品集
 
 技术美术个人站。Astro + Content Collections，纯 CSS，深色暖调设计。
 
@@ -20,7 +20,7 @@ npm run build    # 生成静态站到 dist/
 
 ```powershell
 cf.cmd r2 objects put Example_v3.mp4 --bucket-name mywebsite --file ../Document/Video/compressed/Example_v3.mp4 --content-type video/mp4
-curl.exe -I https://video.maxpeng.dev/Example_v3.mp4
+curl.exe -I https://video.milespeng.com/Example_v3.mp4
 ```
 
 首页只在鼠标悬停时播放对应视频，离开卡片即释放资源。详情页使用 Astro 站内导航，站内目录链接以斜杠结尾。拉丁字体和授权文件位于 `public/fonts/`，来源为 Fontsource 的 Plus Jakarta Sans Variable 与 Space Mono 6.0.2。

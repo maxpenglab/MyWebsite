@@ -9,7 +9,7 @@ const videos = new Set();
 for (const path of await readdir('dist', { recursive: true })) {
   if (!path.endsWith('.html')) continue;
   const html = await readFile(join('dist', path), 'utf8');
-  const local = html.replace(/https:\/\/video\.maxpeng\.dev\/(\w+)\.mp4/g, (_, id) => {
+  const local = html.replace(/https:\/\/video\.milespeng\.com\/(\w+)\.mp4/g, (_, id) => {
     const file = (sources[id] || id) + '.mp4';
     videos.add(file);
     return '/video/' + file;

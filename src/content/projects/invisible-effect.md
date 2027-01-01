@@ -6,7 +6,7 @@ summary: 怪物隐身时，背景折射勾勒出轮廓。靠近玩家扑击时�
 featured: false
 order: 7
 role: 隐身折射材质与显形过渡
-video: https://video.maxpeng.dev/Cloak.mp4
+video: https://video.milespeng.com/Cloak.mp4
 cover: /image/Cover_Cloak.webp
 poster: /image/Poster_Cloak.webp
 ---

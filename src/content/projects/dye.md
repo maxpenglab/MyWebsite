@@ -6,7 +6,7 @@ summary: 玩家可以分别调整时装各区域的颜色，实时预览整套�
 featured: false
 order: 5
 role: 分区染色逻辑与多材质适配
-video: https://video.maxpeng.dev/Dye_v2.mp4
+video: https://video.milespeng.com/Dye_v2.mp4
 cover: /image/V1_Dye.webp
 poster: /image/V1_Dye.webp
 ---

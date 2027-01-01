@@ -2,8 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-彭洋 Max Peng 的技术美术个人作品集站。Astro 5 + Content Collections，纯 CSS，无外部 JS bundle。
-**已上线**：GitHub `maxpenglab/MyWebsite`（分支 `main`）→ Cloudflare Pages 自动构建部署 → <https://maxpeng.pages.dev>。
+彭洋 Miles Peng 的技术美术个人作品集站。Astro 5 + Content Collections，纯 CSS，无外部 JS bundle。
+**已上线**：GitHub `milespenglab/MyWebsite`（分支 `main`）→ Cloudflare Pages 自动构建部署 → <https://milespeng.com>。
 推到 `main` 即自动重新部署，无需手动操作。
 
 ## 命令
@@ -121,8 +121,8 @@ npm run preview  # 预览构建产物
 - **导出规范**：cover 长边压到 ~800px；poster 保持视频同分辨率（720p = 1280×720）；格式 webp 或 jpg；单张目标 **<200KB**。
 - poster 可以直接截视频某一帧，务必提供以避免视频加载前白屏。
 
-**视频放 Cloudflare R2**，`video` 填完整 URL（当前域名 `https://video.maxpeng.dev/<文件名>.mp4`）：
-- R2 建桶上传，开放公开访问（已绑自定义子域 `video.maxpeng.dev` 走 CDN 缓存）。
+**视频放 Cloudflare R2**，`video` 填完整 URL（当前域名 `https://video.milespeng.com/<文件名>.mp4`）：
+- R2 建桶上传，开放公开访问（已绑自定义子域 `video.milespeng.com` 走 CDN 缓存）。
 - `<video>` 直接播放跨域无需配 CORS；同名文件更新后在 Cloudflare Purge，或文件名带版本号。
 - 按 720p / H.264 / 单个尽量 <8MB 压制。
 

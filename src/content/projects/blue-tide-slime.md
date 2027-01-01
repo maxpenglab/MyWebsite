@@ -6,7 +6,7 @@ summary: 用流动的表面细节表现蓝潮粘液的黏稠质感。
 featured: false
 order: 8
 role: 蓝潮粘液材质与流动效果
-video: https://video.maxpeng.dev/Blue.mp4
+video: https://video.milespeng.com/Blue.mp4
 cover: /image/Cover_Blue.webp
 poster: /image/Poster_Blue.webp
 ---

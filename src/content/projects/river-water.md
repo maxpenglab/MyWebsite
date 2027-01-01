@@ -6,7 +6,7 @@ summary: 用流向图控制水面流动，根据水深调整反射与浮沫，�
 featured: true
 order: 3
 role: 河水光照、流动、岸边过渡、浮沫与美术参数设计
-video: https://video.maxpeng.dev/Water_Game.mp4
+video: https://video.milespeng.com/Water_Game.mp4
 cover: /image/V1_River.webp
 poster: /image/V1_River.webp
 ---

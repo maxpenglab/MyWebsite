@@ -14,17 +14,18 @@ const { title, description = "彭洋的技术美术作品集，展示《明日�
     <!-- Dark Reader 专用锁：检测到此标签会整页跳过自己的动态反色，保留原配色 -->
     <meta name="darkreader-lock" />
     <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="description" content={description} />
     <ClientRouter />
     <script is:inline>document.documentElement.classList.add('js')</script>
-    <link rel="preconnect" href="https://video.maxpeng.dev" />
+    <link rel="preconnect" href="https://video.milespeng.com" />
   </head>
   <body>
     <div class="scroll-progress-track" aria-hidden="true"><span class="scroll-progress-bar" id="scroll-progress"></span></div>
     <header id="site-header">
       <div class="wrap">
         <nav class="nav">
-          <a href="/" class="nav-name">Max<b>Peng</b></a>
+          <a href="/" class="nav-name">Miles<b>Peng</b></a>
           <div class="nav-links">
             <a href="/#work">作品</a>
             <a href="/about/" class="nav-cta">关于</a>
@@ -37,7 +38,7 @@ const { title, description = "彭洋的技术美术作品集，展示《明日�
     </main>
     <footer class="wrap">
       <div class="foot">
-        <span>© 2026 彭洋 Max Peng</span>
+        <span>© 2026 彭洋 Miles Peng</span>
         <a href="mailto:1243532082@qq.com">1243532082@qq.com</a>
       </div>
     </footer>
