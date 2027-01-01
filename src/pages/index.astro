@@ -48,7 +48,7 @@ function buildMotif(MC: number, MR: number, MH: number, flip: boolean) {
   return { dots, lines };
 }
 const MH = 150;
-const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用同一份数据，镜像交给 CSS
+const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 更多；下方复用同一份数据，镜像交给 CSS
 ---
 <Base title="彭洋 Max Peng · 技术美术">
   <!-- Hero -->
@@ -56,11 +56,11 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用�
     <div class="hero-watermark" aria-hidden="true">MAXPENG</div>
     <div class="hero-grid">
       <div class="hero-text">
-        <div class="hero-hi rise" style="animation-delay:.05s">Max Peng</div>
-        <h1 class="rise" style="animation-delay:.12s"><span class="grad">彭洋</span></h1>
-        <div class="hero-role rise" style="animation-delay:.2s">技术美术 · Technical Artist</div>
+        <div class="hero-hi rise" style="animation-delay:.05s">Technical Artist</div>
+        <h1 class="rise" style="animation-delay:.12s"><span class="grad">Max Peng</span></h1>
+        <div class="hero-role rise" style="animation-delay:.2s">彭洋 <span aria-hidden="true">/</span> 技术美术</div>
         <p class="hero-intro rise" style="animation-delay:.28s">
-          专注游戏实时渲染与材质开发，参与<b>《明日之后》《七日世界》</b>的场景渲染、外观定制与跨平台性能优化。关注美术资源的制作流程，以及效果在不同设备上的稳定表现。
+          专注游戏实时渲染与材质开发，参与<b>《明日之后》《七日世界》</b>的场景渲染、外观定制与跨平台性能优化。
         </p>
         <div class="hero-actions rise" style="animation-delay:.36s">
           <a href="#work" class="btn btn-primary">查看作品</a>
@@ -86,7 +86,7 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用�
     </div>
   </section>
 
-  <!-- 母题分隔：精选 ↔ 补充 -->
+  <!-- 母题分隔：精选 ↔ 更多 -->
   <div class="wrap motif reveal" aria-hidden="true">
     <svg viewBox={`0 0 ${MW} ${MH}`} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       {M1.lines.map((pts) => <polyline class="m-line" points={pts} />)}
@@ -94,17 +94,17 @@ const M1 = buildMotif(30, 5, MH, false);    // 精选 ↔ 补充；下方复用�
     </svg>
   </div>
 
-  <section class="wrap section">
+  <section class="wrap section" id="more-work" aria-labelledby="more-title">
     <div class="section-head reveal">
-      <h2>补充作品</h2>
+      <h2 id="more-title">更多作品</h2>
       <Squiggle variant={2} />
     </div>
-    <div class="grid grid-all">
-      {more.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} />)}
+    <div class="grid grid-more">
+      {more.map((p, i) => <ProjectCard id={p.id} index={i} {...p.data} compact />)}
     </div>
   </section>
 
-  <!-- 母题分隔：补充 ↔ 联系我（用上方同一份线框，CSS 左右镜像 + 平移贴右）-->
+  <!-- 母题分隔：更多 ↔ 联系我（用上方同一份线框，CSS 左右镜像 + 平移贴右）-->
   <div class="wrap motif motif-rev reveal" aria-hidden="true">
     <svg viewBox={`0 0 ${MW} ${MH}`} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
       {M1.lines.map((pts) => <polyline class="m-line" points={pts} />)}

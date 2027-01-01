@@ -11,8 +11,9 @@ interface Props {
   cover?: string;
   index?: number;
   eager?: boolean;
+  compact?: boolean;
 }
-const { id, title, project, direction, summary, blog, video, poster, cover, index = 0, eager = false } = Astro.props;
+const { id, title, project, direction, summary, blog, video, poster, cover, index = 0, eager = false, compact = false } = Astro.props;
 const img = cover || poster;
 const isPersonal = project === '个人作品';
 const delay = `${(index % 6) * 70}ms`;
@@ -32,13 +33,22 @@ const dirStyle = `--c:var(--dir-${direction}); --c-soft:var(--dir-${direction}-s
   </div>
   <div class="card-body">
     <h3><a class="card-link" href={`/work/${id}/`}>{title}</a></h3>
-    <p class="card-summary">{summary}</p>
-    <div class="metas">
-      {isPersonal
-        ? <span class="meta meta-personal"><span class="meta-key"></span><span class="dot"></span>个人作品</span>
-        : <span class="meta meta-project"><span class="meta-key"></span><span class="dot"></span>{project}</span>}
-      <span class="meta meta-dir"><span class="meta-key"></span><span class="dot"></span>{direction}</span>
-      {blog && <a class="blog-link" href={blog} target="_blank" rel="noopener noreferrer">知乎技术博客 ↗</a>}
-    </div>
+    {compact ? (
+      <div class="compact-meta">
+        <span>{project}</span>
+        {blog && <a class="compact-blog" href={blog} target="_blank" rel="noopener noreferrer" aria-label={`阅读${title}的知乎技术博客（新标签页）`}>知乎 ↗</a>}
+      </div>
+    ) : (
+      <>
+        <p class="card-summary">{summary}</p>
+        <div class="metas">
+          {isPersonal
+            ? <span class="meta meta-personal"><span class="meta-key"></span><span class="dot"></span>个人作品</span>
+            : <span class="meta meta-project"><span class="meta-key"></span><span class="dot"></span>{project}</span>}
+          <span class="meta meta-dir"><span class="meta-key"></span><span class="dot"></span>{direction}</span>
+          {blog && <a class="blog-link" href={blog} target="_blank" rel="noopener noreferrer">知乎技术博客 ↗</a>}
+        </div>
+      </>
+    )}
   </div>
 </article>
